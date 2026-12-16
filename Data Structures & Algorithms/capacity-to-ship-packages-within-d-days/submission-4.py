@@ -1,0 +1,23 @@
+class Solution:
+    def shipWithinDays(self, weights: List[int], days: int) -> int:
+        i, j = max(weights), sum(weights)
+
+        while i<j:
+            mid = (i+j)//2
+
+            days_needed = 1
+            cur_load = 0
+
+            for w in weights:
+                if cur_load + w > mid:
+                    days_needed+=1
+                    cur_load = 0
+                cur_load+=w
+
+            if days_needed > days:
+                i = mid + 1
+            else:
+                j = mid
+
+        return i
+            
